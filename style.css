@@ -1,0 +1,238 @@
+/* Global o'zgaruvchilar (CSS Variables) Light va Dark rejimlar uchun */
+:root {
+    --bg-color: #f0f4f8;
+    --panel-bg: #ffffff;
+    --text-color: #1a202c;
+    --accent-color: #4a90e2;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 6px rgba(0,0,0,0.05);
+    --bubble-color: rgba(74, 144, 226, 0.6);
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --panel-bg: #1e293b;
+    --text-color: #f8fafc;
+    --accent-color: #38bdf8;
+    --border-color: #334155;
+    --shadow: 0 4px 6px rgba(0,0,0,0.3);
+    --bubble-color: rgba(56, 189, 248, 0.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background-color: var(--panel-bg);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.btn-theme, .btn-menu {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: transform 0.1s;
+}
+
+.btn-theme:active, .btn-menu:active {
+    transform: scale(0.95);
+}
+
+/* Asosiy Layout */
+.main-container {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 5;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.sidebar li:hover, .sidebar li.active {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* O'yin maydoni */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.btn-menu {
+    display: none; /* Kompyuterda yashirin */
+    margin-bottom: 10px;
+}
+
+#game-title-display {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#game-canvas-container {
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
+    background-color: var(--panel-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#html-game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+#game-instruction {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    text-align: center;
+    max-width: 500px;
+}
+
+/* HTML asosidagi o'yinlar uchun maxsus ichki CSS elementlar */
+.pop-button {
+    width: 70px;
+    height: 70px;
+    margin: 10px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.pop-button.popped {
+    transform: scale(0.2);
+    opacity: 0.2;
+}
+
+.fidget-spinner {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--accent-color) 30%, transparent 70%);
+    border-radius: 50%;
+    border: 15px dashed var(--text-color);
+    transition: transform 0.1s linear;
+}
+
+.relax-slider {
+    width: 80%;
+    margin: 20px 0;
+    accent-color: var(--accent-color);
+}
+
+/* Mobil qurilmalar uchun moslashuv (Responsive) */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .btn-menu {
+        display: block; /* Mobil qurilmalarda menyu tugmasi ko'rinadi */
+    }
+
+    #game-canvas-container {
+        height: 65vh; /* Mobil ekranda o'yinga ko'proq joy */
+    }
+}

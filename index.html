@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Stress & Relax Games Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Yuqori qism -->
+    <header>
+        <h1>ZenZone / Tinchlantiruvchi O'yinlar</h1>
+        <button id="theme-toggle" class="btn-theme">🌙 Dark Mode</button>
+    </header>
+
+    <!-- Asosiy Konteyner -->
+    <div class="main-container">
+        
+        <!-- O'yinlar ro'yxati (Sidebar) -->
+        <aside class="sidebar" id="sidebar">
+            <h3>O'yinni tanlang:</h3>
+            <ul id="games-list">
+                <!-- O'yinlar JS orqali dinamik yuklanadi -->
+            </ul>
+        </aside>
+
+        <!-- O'yin maydoni -->
+        <main class="game-area">
+            <button id="menu-trigger" class="btn-menu">☰ O'yinlar Ro'yxati</button>
+            <div id="game-title-display">O'yin yuklanmoqda...</div>
+            <div id="game-canvas-container">
+                <!-- O'yin interfeysi shu yerga almashib kiradi -->
+                <canvas id="gameCanvas"></canvas>
+                <div id="html-game-ui"></div>
+            </div>
+            <div id="game-instruction">O'yin qoidasi shu yerda chiqadi.</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
